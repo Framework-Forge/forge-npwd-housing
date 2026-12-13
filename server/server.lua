@@ -34,3 +34,17 @@ pr_lib.callback.register('forge-npwd-housing:server:dispatchPolice', function(so
 
     return false, 'Nenhum policial em serviço no momento ou falha no despacho.'
 end)
+
+
+for name, startsAlarm in pairs({ testalarm = true, alarme_teste = true, clearalarm = false, limparalarme = false }) do
+    local ace = 'command.' .. name
+    pr_lib.addCommand(name, {
+        help = startsAlarm and 'Testar alarme residencial' or 'Limpar alarme de teste',
+        access = 'admin', restricted = 'group.admin', ace = ace,
+    }, function(src, _, raw)
+        if src <= 0 or not pr_lib.ace.isPlayerAceAllowed(src, ace) then return end
+        local street = startsAlarm and type(raw) == 'string' and raw:match('^%S+%s+(.+)$') or nil
+        TriggerClientEvent(startsAlarm and 'forge-npwd-housing:client:testAlarm'
+            or 'forge-npwd-housing:client:clearAlarmTest', src, street)
+    end)
+end

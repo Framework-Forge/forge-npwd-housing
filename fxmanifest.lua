@@ -26,6 +26,6 @@ files {
     'web/dist/**/*',
 }
 
-version '1.0.2'
+version '1.0.3'
 
 server_script 'server/version.lua'

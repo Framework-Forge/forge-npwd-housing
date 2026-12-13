@@ -508,8 +508,9 @@ end)
 -- ============================================================================
 -- COMANDOS DE TESTE CLIENT-SIDE
 -- ============================================================================
-RegisterCommand('testalarm', function(source, args)
-    local street = (args and #args > 0) and table.concat(args, ' ') or 'South Mo Milton Drive'
+RegisterNetEvent('forge-npwd-housing:client:testAlarm', function(street)
+    if source ~= 65535 then return end
+    street = type(street) == 'string' and street ~= '' and street or 'South Mo Milton Drive'
     local propertyId = '1'
 
     print('^2[forge-npwd-housing]^0 =====================================')
@@ -530,13 +531,10 @@ RegisterCommand('testalarm', function(source, args)
         })
     end
     print('^2[forge-npwd-housing]^0 =====================================')
-end, false)
+end)
 
-RegisterCommand('alarme_teste', function(source, args)
-    ExecuteCommand('testalarm ' .. (args and table.concat(args, ' ') or ''))
-end, false)
-
-RegisterCommand('clearalarm', function()
+RegisterNetEvent('forge-npwd-housing:client:clearAlarmTest', function()
+    if source ~= 65535 then return end
     TriggerEvent('forge-housing:client:stopResidenceAlarm')
     print('^3[forge-npwd-housing]^0 Alerta e sirene de teste limpos.')
     if pr_lib and pr_lib.notify then
@@ -546,10 +544,6 @@ RegisterCommand('clearalarm', function()
             type = 'success'
         })
     end
-end, false)
-
-RegisterCommand('limparalarme', function()
-    ExecuteCommand('clearalarm')
-end, false)
+end)
 
 
